@@ -1,6 +1,8 @@
 package org.example.la_cartelera_gata.entity;
 
 import jakarta.persistence.*;
+import org.example.la_cartelera_gata.entity.enums.Estado;
+import org.example.la_cartelera_gata.entity.enums.Rol;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -21,7 +23,13 @@ public class Usuario {
     @CreationTimestamp
     @Column(nullable = false, name="fecha_registro", updatable = false)
     private LocalDateTime fecha_registro;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Rol rol;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Estado estado;
 
 
     public Usuario() {}
@@ -47,8 +55,8 @@ public class Usuario {
         return apellidos;
     }
 
-    public void setApellido(String apellido) {
-        this.apellidos = apellidos;
+    public void setApellido(String apellidos) {
+        this.apellidos = this.apellidos;
     }
 
     public String getEmail() {
