@@ -1,28 +1,38 @@
 package org.example.la_cartelera_gata.entity;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 @Entity
 public class Usuario {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private long id;
-    @Column(nullable = false)
+    private long id_usuario;
+    @Column(nullable = false, length = 50)
     private String nombre;
-    @Column(nullable = true)
-    private String apellido;
-    @Column(unique = true)
+    @Column(nullable = true, length = 50)
+    private String apellidos;
+    @Column(unique = true, length = 50)
     private String email;
+    @Column(nullable = false)
+    String password;
+    @CreationTimestamp
+    @Column(nullable = false, name="fecha_registro", updatable = false)
+    private LocalDateTime fecha_registro;
+
+
 
     public Usuario() {}
 
 
     public long getId() {
-        return id;
+        return id_usuario;
     }
 
     public void setId(long id) {
-        this.id = id;
+        this.id_usuario = id;
     }
 
     public String getNombre() {
@@ -34,11 +44,11 @@ public class Usuario {
     }
 
     public String getApellido() {
-        return apellido;
+        return apellidos;
     }
 
     public void setApellido(String apellido) {
-        this.apellido = apellido;
+        this.apellidos = apellidos;
     }
 
     public String getEmail() {
