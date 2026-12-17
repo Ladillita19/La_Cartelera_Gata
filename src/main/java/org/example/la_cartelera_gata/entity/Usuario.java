@@ -19,7 +19,7 @@ public class Usuario {
     @Column(unique = true, length = 50)
     private String email;
     @Column(nullable = false)
-    String password;
+    private String password;
     @CreationTimestamp
     @Column(nullable = false, name="fecha_registro", updatable = false)
     private LocalDateTime fecha_registro;
@@ -56,7 +56,15 @@ public class Usuario {
     }
 
     public void setApellido(String apellidos) {
-        this.apellidos = this.apellidos;
+        this.apellidos = apellidos;
+    }
+
+    public String getApellidos() {
+        return apellidos;
+    }
+
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
     public String getEmail() {
@@ -65,5 +73,33 @@ public class Usuario {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public Rol getRol() {
+        return rol;
+    }
+
+    public void setRol(Rol rol) {
+        this.rol = rol;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
+    public void setEstado(Estado estado) {
+        this.estado = estado;
+    }
+
+    public LocalDateTime getFechaRegistro() {
+        return fecha_registro;
     }
 }
